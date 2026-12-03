@@ -1,69 +1,98 @@
-import Image from "next/image";
+import FollowLens from "./components/follow-lens";
+import GlitchButton from "./components/glitch-button";
+import MorphWindow from "./components/morph-window";
+import MosaicTrail from "./components/mosaic-trail";
+import RgbLens from "./components/rgb-lens";
+import RichMosaicTrail from "./components/rich-mosaic-trail";
+import SimpleGlitchButton from "./components/simple-glitch-button";
+import styles from "./page.module.css";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className={styles.page}>
+      <div className={styles.container}>
+        <header className={styles.header}>
+          <p className={styles.eyebrow}>COMPONENT LAB</p>
+          <h1>コンポーネントテスト</h1>
+          <p className={styles.description}>UI を並べて動きを確認するページです。</p>
+        </header>
+
+        <div className={styles.grid}>
+          <section className={styles.card} aria-labelledby="morph-window-title">
+            <div className={styles.cardHeader}>
+              <h2 id="morph-window-title">ボタン → ウィンドウ</h2>
+              <p>クリックで開き、閉じるボタンか Esc キーで戻ります。</p>
+            </div>
+            <div className={styles.preview}>
+              <MorphWindow />
+            </div>
+          </section>
+
+          <section className={styles.card} aria-labelledby="glitch-button-title">
+            <div className={styles.cardHeader}>
+              <h2 id="glitch-button-title">グリッチボタン</h2>
+              <p>マウスを重ねるか、Tab キーでフォーカスするとノイズが走ります。</p>
+            </div>
+            <div className={`${styles.preview} ${styles.previewDark}`}>
+              <div className={styles.glitchDemo}>
+                <GlitchButton label="HOVER ME" />
+              </div>
+            </div>
+          </section>
+
+          <section className={styles.card} aria-labelledby="simple-glitch-button-title">
+            <div className={styles.cardHeader}>
+              <h2 id="simple-glitch-button-title">シンプルなグリッチボタン</h2>
+              <p>文字を一枚重ねてずらす、最小構成の例です。</p>
+            </div>
+            <div className={`${styles.preview} ${styles.previewDark}`}>
+              <div className={styles.glitchDemo}>
+                <SimpleGlitchButton label="HOVER ME" />
+              </div>
+            </div>
+          </section>
+
+          <section className={styles.card} aria-labelledby="follow-lens-title">
+            <div className={styles.cardHeader}>
+              <h2 id="follow-lens-title">カーソル追従レンズ</h2>
+              <p>カーソルを動かすと、レンズ越しのグリッドが曲がります。</p>
+            </div>
+            <div className={`${styles.preview} ${styles.previewLens}`}>
+              <FollowLens />
+            </div>
+          </section>
+
+          <section className={styles.card} aria-labelledby="rgb-lens-title">
+            <div className={styles.cardHeader}>
+              <h2 id="rgb-lens-title">RGB レンズ</h2>
+              <p>太い文字と縦線の輪郭で、赤・緑・青のずれを確認できます。</p>
+            </div>
+            <div className={`${styles.preview} ${styles.previewLens}`}>
+              <RgbLens />
+            </div>
+          </section>
+
+          <section className={styles.card} aria-labelledby="mosaic-trail-title">
+            <div className={styles.cardHeader}>
+              <h2 id="mosaic-trail-title">カーソルモザイク</h2>
+              <p>カーソルの周囲だけが崩れ、カードを離れると元に戻ります。</p>
+            </div>
+            <div className={`${styles.preview} ${styles.previewLens}`}>
+              <MosaicTrail />
+            </div>
+          </section>
+
+          <section className={styles.card} aria-labelledby="rich-mosaic-trail-title">
+            <div className={styles.cardHeader}>
+              <h2 id="rich-mosaic-trail-title">リッチなカーソルモザイク</h2>
+              <p>色片が散り、短い残像を残してから元の絵に戻ります。</p>
+            </div>
+            <div className={`${styles.preview} ${styles.previewLens}`}>
+              <RichMosaicTrail />
+            </div>
+          </section>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </div>
+    </main>
   );
 }

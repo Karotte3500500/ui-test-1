@@ -1,0 +1,180 @@
+.button {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-width: 220px;
+  min-height: 64px;
+  max-width: 100%;
+  padding: 14px 28px;
+  overflow: hidden;
+  border: 1px solid #69e9df;
+  border-radius: 4px;
+  background: #111720;
+  box-shadow: 6px 6px 0 #d73687;
+  color: #eaffff;
+  cursor: pointer;
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.button::before {
+  position: absolute;
+  inset: -8px;
+  z-index: 1;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 3px,
+      rgb(122 255 244 / 20%) 3px 4px,
+      transparent 4px 8px
+    ),
+    linear-gradient(90deg, rgb(255 46 143 / 35%), transparent 35%, rgb(65 245 233 / 30%));
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+}
+
+.label {
+  position: relative;
+  z-index: 2;
+  display: block;
+  white-space: nowrap;
+}
+
+.topSlice,
+.bottomSlice {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.topSlice {
+  color: #63fff1;
+}
+
+.bottomSlice {
+  color: #ff4d9e;
+}
+
+.button:not(:disabled):is(:hover, :focus-visible) {
+  border-color: #f6fbff;
+  box-shadow: -6px 5px 0 #57f6e7, 6px -5px 0 #f348a0;
+  animation: bodyGlitch 650ms steps(1, end) infinite;
+}
+
+.button:not(:disabled):is(:hover, :focus-visible)::before {
+  opacity: 0.7;
+  animation: noiseShift 180ms steps(2, end) infinite;
+}
+
+.button:not(:disabled):is(:hover, :focus-visible) .topSlice {
+  opacity: 0.85;
+  animation: topSlice 520ms steps(2, end) infinite;
+}
+
+.button:not(:disabled):is(:hover, :focus-visible) .bottomSlice {
+  opacity: 0.85;
+  animation: bottomSlice 440ms steps(2, end) infinite;
+}
+
+.button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 8px;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@keyframes bodyGlitch {
+  0%,
+  79%,
+  100% {
+    transform: translate(0) skew(0);
+  }
+  80% {
+    transform: translate(-2px, 1px) skew(-3deg);
+  }
+  84% {
+    transform: translate(3px, -1px) skew(2deg);
+  }
+  88% {
+    transform: translate(-1px, 0) skew(-1deg);
+  }
+}
+
+@keyframes noiseShift {
+  0% {
+    transform: translate(0, 0);
+    background-position: 0 0;
+  }
+  33% {
+    transform: translate(5px, -3px);
+    background-position: 0 6px;
+  }
+  66% {
+    transform: translate(-5px, 2px);
+    background-position: 0 -4px;
+  }
+  100% {
+    transform: translate(2px, 0);
+    background-position: 0 8px;
+  }
+}
+
+@keyframes topSlice {
+  0%,
+  100% {
+    clip-path: inset(0 0 78% 0);
+    transform: translateX(-4px);
+  }
+  35% {
+    clip-path: inset(18% 0 58% 0);
+    transform: translateX(5px);
+  }
+  70% {
+    clip-path: inset(42% 0 38% 0);
+    transform: translateX(-6px);
+  }
+}
+
+@keyframes bottomSlice {
+  0%,
+  100% {
+    clip-path: inset(72% 0 0 0);
+    transform: translateX(5px);
+  }
+  40% {
+    clip-path: inset(56% 0 20% 0);
+    transform: translateX(-5px);
+  }
+  75% {
+    clip-path: inset(38% 0 44% 0);
+    transform: translateX(7px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button:not(:disabled):is(:hover, :focus-visible),
+  .button:not(:disabled):is(:hover, :focus-visible)::before,
+  .button:not(:disabled):is(:hover, :focus-visible) .topSlice,
+  .button:not(:disabled):is(:hover, :focus-visible) .bottomSlice {
+    animation: none;
+  }
+
+  .button:not(:disabled):is(:hover, :focus-visible)::before {
+    opacity: 0.2;
+  }
+
+  .button:not(:disabled):is(:hover, :focus-visible) .topSlice,
+  .button:not(:disabled):is(:hover, :focus-visible) .bottomSlice {
+    opacity: 0;
+  }
+}

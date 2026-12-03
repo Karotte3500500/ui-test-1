@@ -1,0 +1,70 @@
+/* ボタン本体。文字の複製をこの内側に重ねるため、位置の基準を作ります。 */
+.button {
+  position: relative;
+  padding: 16px 28px;
+  border: 2px solid #78ebeb;
+  background: #101820;
+  color: #ffffff;
+  cursor: pointer;
+  font: 700 16px ui-monospace, Consolas, monospace;
+  letter-spacing: 0.16em;
+}
+
+.label {
+  position: relative;
+  display: block;
+}
+
+/* 複製した文字は普段は隠し、ホバー時だけ短い帯として見せます。 */
+.glitch {
+  position: absolute;
+  inset: 0;
+  color: #ff5a9e;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* フォーカス時にも同じ効果を出し、キーボードでも試せるようにします。 */
+.button:not(:disabled):is(:hover, :focus-visible) {
+  text-shadow: -2px 0 #ff5a9e, 2px 0 #59f4ee;
+}
+
+.button:not(:disabled):is(:hover, :focus-visible) .glitch {
+  opacity: 1;
+  animation: glitch 420ms steps(1, end) infinite;
+}
+
+/* clip-path で見える高さを変えながら横にずらし、映像が乱れるように見せます。 */
+@keyframes glitch {
+  0%,
+  100% {
+    clip-path: inset(0 0 75% 0);
+    transform: translateX(-4px);
+  }
+  33% {
+    clip-path: inset(38% 0 35% 0);
+    transform: translateX(2px);
+  }
+  66% {
+    clip-path: inset(72% 0 0 0);
+    transform: translateX(-3px);
+  }
+}
+
+.button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 5px;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 動きを抑える設定では色のずれだけ残し、繰り返しアニメーションを止めます。 */
+@media (prefers-reduced-motion: reduce) {
+  .button:not(:disabled):is(:hover, :focus-visible) .glitch {
+    opacity: 0;
+    animation: none;
+  }
+}
